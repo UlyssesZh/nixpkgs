@@ -7,7 +7,7 @@
   copyDesktopItems,
   makeWrapper,
   nix-update-script,
-  electron_43,
+  electron,
   python3,
   nodejs,
   vips,
@@ -16,9 +16,7 @@
   xcodebuild,
   zip,
 }:
-let
-  electron = electron_43;
-in
+
 buildNpmPackage (finalAttrs: {
   pname = "musicfree-desktop";
   version = "0.0.8";
@@ -60,7 +58,7 @@ buildNpmPackage (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcodebuild ]; # Used by better-sqlite3
 
-  npmDepsHash = "sha256-8NI4aFL8D3SO71DnknjbkBqSEgNIhHrMSgFWn8Jesfs=";
+  npmDepsHash = "sha256-Z8QyM0amnCMNzVHTHLMhaEy4A33wnQ1qALgrjqffql4=";
 
   postConfigure = ''
     # use Electron's headers to make node-gyp compile against the Electron ABI
