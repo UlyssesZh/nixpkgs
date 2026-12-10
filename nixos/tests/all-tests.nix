@@ -1462,6 +1462,7 @@ in
   password-option-override-ordering = runTest ./password-option-override-ordering.nix;
   patroni = handleTestOn [ "x86_64-linux" ] ./patroni.nix { };
   pcsclite = runTest ./pcsclite.nix;
+  pcssagent = runTestOn [ "x86_64-linux" ] ./pcssagent.nix;
   pdfding = import ./web-apps/pdfding {
     inherit lib runTest;
   };
